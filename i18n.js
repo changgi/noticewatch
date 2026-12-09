@@ -44,7 +44,7 @@
 "개정 전": "Before",
 "개정 전과 후를 나란히 넣으세요": "Put the before and after side by side",
 "개정 전과 후의 처리방침을 각각 붙여넣으면 조항을 제목으로 맞대고, 바뀐 문장을": "Paste the notice before and after the revision: NoticeWatch pairs clauses by heading and marks changed sentences as",
-"개정 전과 후의 처리방침을 각각 붙여넣으면 조항을 제목으로 맞대고, 바뀐 문장을 <b>추가</b>와 <b>삭제</b>로 표시합니다. 조항이 사라졌는지, 정보주체에게 불리한 방향으로 바뀌었는지, 법이 요구하는 고지 항목이 새 판에 남아 있는지까지 한 화면에서 확인합니다.": "Paste the notice before and after the revision: NoticeWatch pairs clauses by heading and marks changed sentences as <b>added</b> and <b>removed</b>, then shows in one place whether a clause disappeared, whether the change makes things harder for data subjects, and whether the disclosures the law requires remain in the new version.",
+"개정 전과 후의 처리방침을 각각 붙여넣으면 조항을 제목으로 맞대고, 바뀐 문장을 추가와 삭제로 표시합니다. 조항이 사라졌는지, 정보주체에게 불리한 방향으로 바뀌었는지, 법이 요구하는 고지 항목이 새 판에 남아 있는지까지 한 화면에서 확인합니다.": "Paste the notice before and after the revision: NoticeWatch pairs clauses by heading and marks changed sentences as <b>added</b> and <b>removed</b>, then shows in one place whether a clause disappeared, whether the change makes things harder for data subjects, and whether the disclosures the law requires remain in the new version.",
 "개정 후": "After",
 "고지 품질": "Notice quality",
 "공고 전에 할 세 가지": "Three things before publishing",

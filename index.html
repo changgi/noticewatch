@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoticeWatch — 두 판을 겹쳐 놓으면 빠진 조항이 보인다</title>
+<meta name="description" content="개인정보 처리방침의 개정 전·후 두 판을 붙여넣으면 조항을 맞대어 바뀐 문장·신설·삭제를 표시하고, 법정 고지 항목이 빠졌는지 확인합니다. 문서는 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/noticewatch/">
+<meta name="theme-color" content="#f5f2e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoticeWatch">
+<meta property="og:title" content="두 판을 겹쳐 놓으면 빠진 조항이 보인다">
+<meta property="og:description" content="개인정보 처리방침 신구 대조 — 조항 맞대기, 강화·완화 방향, 법정 고지 항목 점검. 문서는 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/noticewatch/">
+<meta property="og:image" content="https://changgi.github.io/noticewatch/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NoticeWatch 화면 — 신구 대조표와 빠진 법정 항목 표시">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NoticeWatch — 두 판을 겹쳐 놓으면 빠진 조항이 보인다">
+<meta name="twitter:description" content="처리방침 신구 대조 — 바뀐 문장, 신설·삭제, 빠진 법정 항목까지. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/noticewatch/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #a13f26; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">두 판 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="NoticeWatch 홈">
+      <span class="brand__mark" aria-hidden="true">NW</span>
+      <span class="brand__name"><b>NoticeWatch</b><span>처리방침 신구 대조</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">두 판</a>
+      <a href="#scorecard">점수</a>
+      <a href="#diff">대조표</a>
+      <a href="#items">법정 항목</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Two versions, one table</p>
+      <h1 id="hero-title">두 판을 겹쳐 놓으면,<br>빠진 조항이 보인다</h1>
+      <p class="lede">개정 전과 후의 처리방침을 각각 붙여넣으면 조항을 제목으로 맞대고, 바뀐 문장을 <b>추가</b>와 <b>삭제</b>로 표시합니다. 조항이 사라졌는지, 정보주체에게 불리한 방향으로 바뀌었는지, 법이 요구하는 고지 항목이 새 판에 남아 있는지까지 한 화면에서 확인합니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-draft" type="button">바로 대조하기</button>
+        <a class="btn ghost" href="#input">내 방침 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>10</b><span>법정 항목</span></li>
+        <li><b>100</b><span>점 만점</span></li>
+        <li><b>0</b><span>전송</span></li>
+        <li><b>0</b><span>설치</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 신구 대조 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛기록원 2025 → 2026</b>
+        <span>조항 11 → 8</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">D</span>
+          <span class="specimen__num">68.3</span>
+          <span class="specimen__unit">/ 100<br>빠진 항목 3 · 삭제 조항 3</span>
+        </div>
+        <ul class="axis-mini" aria-label="네 축">
+          <li data-on="0"><i></i>법정 항목</li>
+          <li data-on="1"><i></i>조항 정합</li>
+          <li data-on="1"><i></i>변경 설명</li>
+          <li data-on="0"><i></i>고지 품질</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>바뀐 곳</th><th>방향</th></tr></thead>
+          <tbody>
+            <tr><td>보유 기간 3년→5년</td><td>강화</td></tr>
+            <tr><td>제3자 제공 조항</td><td>삭제</td></tr>
+            <tr><td>보호책임자 조항</td><td>삭제</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>변경 <b>6</b></span><span>신설 <b>0</b></span><span>삭제 <b>3</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 두 판</p>
+      <h2 id="input-title">개정 전과 후를 나란히 넣으세요</h2>
+      <p class="sec__lede">조항 표기(제1조·1.·Ⅰ.)가 있으면 그 단위로 나누고, 없으면 빈 줄로 나눕니다. 조항 제목이 같거나 비슷하면 같은 조항으로 보고 문장 단위로 비교합니다. 문서는 저장되지도 전송되지도 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>두 판</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <button class="btn small ghost" id="sample-draft-2" type="button">표본 — 빠진 조항이 있는 개정</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 잘 정비된 개정</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">대조하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <div class="nw-inputs">
+        <div>
+          <label class="nw-label" for="doc-a">개정 전</label>
+          <textarea id="doc-a" rows="14" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <label class="nw-label" for="doc-b">개정 후</label>
+          <textarea id="doc-b" rows="14" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <p class="hint" id="input-hint">붙여넣은 문서는 이 화면에서만 비교합니다. 표본의 기관·인물은 모두 가상입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 점수</p>
+      <h2 id="score-title">이 개정은 설명이 되는가</h2>
+      <p class="sec__lede">점수는 네 축의 합입니다. 점수와 별도로, 이 도구가 판정하지 못한 것(내용이 법령에 맞는지, 실제 처리와 방침이 일치하는지)을 항상 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>대조 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>네 축</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="diff" class="sec" aria-labelledby="diff-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 대조표</p>
+      <h2 id="diff-title">조항마다 무엇이 빠지고 더해졌나</h2>
+      <p class="sec__lede">왼쪽이 개정 전, 오른쪽이 개정 후입니다. 빨간 글은 삭제, 초록 글은 추가된 문장입니다. 조항 번호만 바뀐 경우는 문장이 바뀐 것으로 세지 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>신구 대조</h3>
+        <div class="segmented" role="group" aria-label="변경 유형 필터">
+          <button class="seg2" data-type="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg2" data-type="changed" aria-pressed="false" type="button">변경</button>
+          <button class="seg2" data-type="added" aria-pressed="false" type="button">신설</button>
+          <button class="seg2" data-type="removed" aria-pressed="false" type="button">삭제</button>
+        </div>
+      </div>
+      <ul class="nw-rows" id="diff-rows"></ul>
+      <p class="hint" id="diff-note">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="items" class="sec sec--alt" aria-labelledby="items-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 법정 항목</p>
+      <h2 id="items-title">새 판에 남아 있어야 할 열 가지</h2>
+      <p class="sec__lede">「개인정보 보호법」 제30조가 요구하는 고지 항목을 취지대로 열 가지로 나눠 두 판에서 찾습니다. 제3자 제공·위탁은 해당 조항이 있는 경우에만 필수로 셉니다.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="grid" id="item-table">
+        <thead><tr><th>항목</th><th>개정 전</th><th>개정 후</th><th>판정</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint" id="items-note">—</p>
+  </div>
+</section>
+
+<section id="fixes" class="sec" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 할 일</p>
+      <h2 id="fixes-title">공고 전에 할 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 축부터 정합니다. 확인이 끝나면 그 자리에 무엇을 적을지 함께 남깁니다.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>남은 확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec sec--alt" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 보고서</p>
+      <h2 id="report-title">바뀐 것을 문장으로</h2>
+      <p class="sec__lede">문장마다 그 판단이 나온 조건(조항 수·맞댄 수·판정 규칙)을 함께 적습니다. 이 보고서는 개정의 적법성을 판정하지 않고, 확인할 자리와 근거만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">07 — 규칙</p>
+      <h2 id="method-title">무엇을 맞대고, 무엇은 판정하지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>제목으로 조항을 맞댐</h3>
+        <p>조항 표기(제1조·1.·Ⅰ.)로 문서를 나눈 뒤, 조항 제목이 같으면 같은 조항으로 봅니다. 다르면 제목의 두 글자 묶음이 얼마나 겹치는지(55% 이상)로 짝을 찾고, 그래도 없으면 신설·삭제로 남깁니다. 본문은 문장 단위로 비교합니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>강화·완화는 방향일 뿐</h3>
+        <p>추가된 문장에 수집·제공·위탁·보유 연장 같은 말이 있으면 ‘강화’, 삭제된 문장에 삭제·중단·축소 같은 말이 있으면 ‘완화’, 보유 기간이 늘면 ‘강화’로 표시합니다. 이는 정보주체에게 유리한지 불리한지를 가리키는 실무 표시이며, 법 위반 여부의 판정이 아닙니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>문서는 남지 않는다</h3>
+        <p>붙여넣은 방침은 브라우저 안에서만 비교하고, 대조가 끝나면 아무것도 저장하지 않습니다. 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본의 기관·인물·연락처는 모두 가상입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>법정 항목 검사는 문서에 그 낱말이 있는지를 봅니다. 조항이 있어도 내용이 비어 있거나 다른 누리집으로 미루기만 하면 ‘부분’으로 남기고, 고지 품질 축에서 감점합니다. 최종 판단은 개인정보 보호책임자와 법령 검토가 합니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>NoticeWatch</strong>
+        <p>개인정보 처리방침의 개정 전·후를 조항 단위로 맞대어 바뀐 문장과 빠진 법정 항목을 찾는 정적 페이지입니다. 문서를 고치거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/noticewatch">GitHub 저장소</a>
+        <a href="https://github.com/changgi/noticewatch/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/noticewatch/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 두 문서를 비교합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>
